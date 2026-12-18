@@ -64,6 +64,86 @@
       "cat": "sports",
       "source": "The Indian Express",
       "url": "https://indianexpress.com/section/sports/feed/"
+    },
+    {
+      "cat": "general",
+      "source": "NDTV",
+      "url": "https://feeds.feedburner.com/ndtvnews-top-stories"
+    },
+    {
+      "cat": "general",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206578"
+    },
+    {
+      "cat": "general",
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms"
+    },
+    {
+      "cat": "global",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311"
+    },
+    {
+      "cat": "global",
+      "source": "CNA Asia",
+      "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511"
+    },
+    {
+      "cat": "global",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206577"
+    },
+    {
+      "cat": "movies",
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/1081479906.cms"
+    },
+    {
+      "cat": "movies",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206749"
+    },
+    {
+      "cat": "celebs",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1207049"
+    },
+    {
+      "cat": "health",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206515"
+    },
+    {
+      "cat": "money",
+      "source": "Moneycontrol",
+      "url": "https://www.moneycontrol.com/rss/latestnews.xml"
+    },
+    {
+      "cat": "money",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206574"
+    },
+    {
+      "cat": "auto",
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/74317216.cms"
+    },
+    {
+      "cat": "auto",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206689"
+    },
+    {
+      "cat": "sports",
+      "source": "NDTV Sports",
+      "url": "https://feeds.feedburner.com/ndtvsports-latest"
+    },
+    {
+      "cat": "sports",
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/4719148.cms"
     }
   ],
   "keywords": {
