@@ -1,0 +1,278 @@
+{
+  "site": {
+    "name": "MyNewz",
+    "tagline": "Live news for you: what India is searching for, and the headlines behind it.",
+    "url": "https://www.mynewz.in",
+    "publisher": "Golocale Media AI LLP",
+    "contactEmail": "connect@mynewz.in",
+    "grievanceOfficer": "",
+    "city": "Mumbai, India"
+  },
+  "trends": {
+    "url": "https://trends.google.com/trending/rss?geo=IN",
+    "max": 25
+  },
+  "perCategory": 12,
+  "showImages": true,
+  "feeds": [
+    {
+      "cat": "genz",
+      "source": "Hindustan Times Trending",
+      "url": "https://www.hindustantimes.com/feeds/rss/trending/rssfeed.xml"
+    },
+    {
+      "cat": "general",
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/feeder/default.rss"
+    },
+    {
+      "cat": "global",
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/feeder/default.rss"
+    },
+    {
+      "cat": "movies",
+      "source": "The Indian Express",
+      "url": "https://indianexpress.com/section/entertainment/feed"
+    },
+    {
+      "cat": "celebs",
+      "source": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/feeds/rss/entertainment/rssfeed.xml"
+    },
+    {
+      "cat": "health",
+      "source": "The Hindu Fitness",
+      "url": "https://www.thehindu.com/life-and-style/fitness/feeder/default.rss"
+    },
+    {
+      "cat": "skin",
+      "source": "The Hindu Fashion",
+      "url": "https://www.thehindu.com/life-and-style/fashion/feeder/default.rss"
+    },
+    {
+      "cat": "money",
+      "source": "Mint Money",
+      "url": "https://www.livemint.com/rss/money"
+    },
+    {
+      "cat": "auto",
+      "source": "The Hindu Motoring",
+      "url": "https://www.thehindu.com/life-and-style/motoring/feeder/default.rss"
+    },
+    {
+      "cat": "sports",
+      "source": "The Indian Express",
+      "url": "https://indianexpress.com/section/sports/feed/"
+    }
+  ],
+  "keywords": {
+    "genz": [
+      "gen z",
+      "genz",
+      "bgmi",
+      "esports",
+      "gaming",
+      "gamer",
+      "instagram",
+      "reel",
+      "reels",
+      "influencer",
+      "creator",
+      "youtuber",
+      "spotify wrapped",
+      "k-pop",
+      "kpop",
+      "bts",
+      "meme",
+      "viral",
+      "internship",
+      "placement",
+      "college fest",
+      "cat result",
+      "jee",
+      "neet"
+    ],
+    "sports": [
+      "vs",
+      "cricket",
+      "ipl",
+      "t20",
+      "odi",
+      "test",
+      "match",
+      "score",
+      "fc",
+      "league",
+      "cup",
+      "csk",
+      "rcb",
+      "mi ",
+      "kkr",
+      "auction",
+      "football",
+      "kabaddi",
+      "hockey",
+      "tennis",
+      "badminton",
+      "olympic",
+      "wpl",
+      "bcci"
+    ],
+    "money": [
+      "ipo",
+      "allotment",
+      "gmp",
+      "sip",
+      "mutual fund",
+      "sensex",
+      "nifty",
+      "share price",
+      "stock",
+      "gold rate",
+      "silver rate",
+      "salary",
+      "tax",
+      "itr",
+      "pf",
+      "epfo",
+      "loan",
+      "emi",
+      "upi",
+      "crypto",
+      "bitcoin"
+    ],
+    "movies": [
+      "movie",
+      "film",
+      "box office",
+      "ott",
+      "netflix",
+      "prime video",
+      "jiohotstar",
+      "zee5",
+      "trailer",
+      "song",
+      "album",
+      "concert",
+      "release",
+      "review",
+      "rating",
+      "collection"
+    ],
+    "celebs": [
+      "wedding",
+      "marry",
+      "married",
+      "engaged",
+      "divorce",
+      "dating",
+      "baby",
+      "actor",
+      "actress",
+      "star",
+      "bigg boss",
+      "instagram post"
+    ],
+    "auto": [
+      "car",
+      "bike",
+      "suv",
+      "ev ",
+      "electric vehicle",
+      "launch price",
+      "mahindra",
+      "tata motors",
+      "maruti",
+      "hyundai",
+      "toyota",
+      "honda",
+      "royal enfield",
+      "bajaj",
+      "tvs",
+      "ola electric"
+    ],
+    "health": [
+      "weight loss",
+      "fat loss",
+      "belly fat",
+      "diet",
+      "workout",
+      "fitness",
+      "calorie",
+      "protein"
+    ],
+    "skin": [
+      "skin",
+      "skincare",
+      "acne",
+      "sunscreen",
+      "pigmentation",
+      "glow",
+      "derma"
+    ],
+    "global": [
+      "trump",
+      "us ",
+      "china",
+      "pakistan",
+      "ukraine",
+      "russia",
+      "israel",
+      "gaza",
+      "un ",
+      "world",
+      "global",
+      "nasa"
+    ],
+    "general": []
+  },
+  "adsTxt": [
+    "# Paste the google.com line from Ad Manager (Admin > Ads.txt management > Web ads.txt), e.g. google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0"
+  ],
+  "ads": {
+    "network": "1063105",
+    "units": {
+      "ad-leaderboard": {
+        "unit": "mynewz_leaderboard",
+        "sizes": [
+          [
+            728,
+            90
+          ],
+          [
+            320,
+            50
+          ]
+        ]
+      },
+      "ad-mrec-1": {
+        "unit": "mynewz_mrec_1",
+        "sizes": [
+          [
+            300,
+            250
+          ]
+        ]
+      },
+      "ad-mrec-2": {
+        "unit": "mynewz_mrec_2",
+        "sizes": [
+          [
+            300,
+            250
+          ]
+        ]
+      },
+      "ad-1x1": {
+        "unit": "mynewz_1x1",
+        "sizes": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  }
+}
