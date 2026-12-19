@@ -64,6 +64,8 @@ button{font:inherit}
 .pic{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 22%,hsl(var(--h) 80% 62%/.55),transparent 42%),radial-gradient(circle at 12% 88%,hsl(calc(var(--h) + 40) 80% 55%/.45),transparent 46%),linear-gradient(135deg,hsl(var(--h) 62% 34%),hsl(calc(var(--h) + 25) 70% 16%));aspect-ratio:16/9}
 .pic svg{position:absolute;inset:0;margin:auto;width:38%;height:auto;max-height:70%;color:rgb(255 255 255/.32);fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic img.face{object-position:50% 22%}
+.pic .cr{position:absolute;left:0;right:0;top:0;z-index:2;padding:2px 6px;font-size:10px;line-height:1.3;color:#fff;background:rgb(0 0 0/.55);text-align:right;overflow-wrap:anywhere}
 /* kicker label */
 .k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:light-dark(hsl(var(--h) 80% 22%),hsl(var(--h) 90% 82%))}
 .meta{font-size:14px;color:var(--sub)}
@@ -227,12 +229,12 @@ let cat=location.hash.slice(1) in CATS?location.hash.slice(1):'all',q='',showAll
 const fmt=v=>v>=1e6?(v/1e6)+'M+':v>=1e3?(v/1e3)+'K+':v+'+';
 const gnews=t=>'https://news.google.com/search?q='+encodeURIComponent(t)+'&hl=en-IN&gl=IN&ceid=IN:en';
 // one story per trending search (its first headline), plus the category headlines
-const trends=TR.map(([term,v,h,c,news,img],i)=>{const n=news[0];return{key:'t'+i,term,v,h,c,img,has:!!n,t:n?n[0]:term,s:n?n[1]:'Google News',u:n?n[2]:gnews(term),rel:news.slice(1,3),reg:/[^\u0000-\u024f]/.test(term)}}).sort((a,b)=>b.v-a.v);
-const heads=ST.map(([c,t,s,u,img],j)=>({key:'h'+j,c,t,s,u,img,rel:[]}));
+const trends=TR.map(([term,v,h,c,news,img,cr],i)=>{const n=news[0];return{key:'t'+i,term,v,h,c,img,cr,has:!!n,t:n?n[0]:term,s:n?n[1]:'Google News',u:n?n[2]:gnews(term),rel:news.slice(1,3),reg:/[^\u0000-\u024f]/.test(term)}}).sort((a,b)=>b.v-a.v);
+const heads=ST.map(([c,t,s,u,img,cr],j)=>({key:'h'+j,c,t,s,u,img,cr,rel:[]}));
 const hi=t=>{const e=esc(t);if(!q)return e;const r=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return e.replace(r,'<mark>$1</mark>')};
 const hue=s=>HUE[s.c]+(([...s.key].reduce((a,c)=>a+c.charCodeAt(0),0)%5)-2)*9;
 const A=(u,cls,inner,extra='')=>`<a class="${read.has(u)?'read ':''}${cls}" href="${esc(u)}" target="_blank" rel="noopener" data-u="${esc(u)}"${extra}>${inner}</a>`;
-const pic=s=>`<div class="pic" style="--h:${hue(s)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[s.c]}</svg>${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy">`:''}</div>`;
+const pic=s=>`<div class="pic" style="--h:${hue(s)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[s.c]}</svg>${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy"${s.cr?' class="face"':''}>`+(s.cr?`<span class="cr">${esc(s.cr)}</span>`:''):''}</div>`;
 const picLink=s=>A(s.u,'',pic(s),' tabindex="-1" aria-hidden="true"');
 const kick=s=>`<span class="k" style="--h:${HUE[s.c]}">${CATS[s.c]}</span>${s.term&&s.h<=4?'<span class="new">NEW</span>':''}`;
 const meta=s=>s.term?(s.has?`${esc(s.s)} · <b>${fmt(s.v)} searches</b> for “${hi(s.term)}”`:`<b>${fmt(s.v)} searches</b> · trending ${s.h}h · headlines coming`):esc(s.s);
@@ -297,7 +299,7 @@ $('#most').innerHTML=trends.slice(0,10).map(s=>`<li><div>${A(s.u,'',esc(s.term))
 $('#flinks').innerHTML=Object.keys(HUE).map(k=>`<a href="#${k}">${CATS[k]}</a>`).join('');
 const go=k=>{cat=k;showAll=false;if(q){q='';$('#q').value=''}render();window.scrollTo({top:0})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-u]');if(a){const u=a.dataset.u;read.add(u);put('mynewz-read',[...read]);setTimeout(()=>$$('a[data-u]').forEach(x=>{if(x.dataset.u===u)x.classList.add('read')}),300)}});
-document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){const c=e.target.nextElementSibling;if(c&&c.classList.contains('cr'))c.remove();e.target.remove()}},true);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h in CATS)go(h)});
 let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{q=e.target.value.trim();render()},150)});
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}if(e.key==='Escape'&&document.activeElement.id==='q'){$('#q').value='';q='';render();$('#q').blur()}});

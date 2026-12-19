@@ -354,5 +354,527 @@
         ]
       }
     }
+  },
+  "stockImages": {
+    "note": "Free photos from Unsplash, used under the Unsplash License (free for commercial use, no credit required). Representative pictures only.",
+    "base": "https://images.unsplash.com/photo-",
+    "params": "?auto=format&fit=crop&w=1000&q=70",
+    "byCategory": {
+      "genz": [
+        "1722834228772-01d16b9bf83b",
+        "1714972384975-fbd4f19b1bb3",
+        "1583120371797-60dfd58f573a",
+        "1657208431551-cbf415b8ef26"
+      ],
+      "general": [
+        "1705927122615-02dcef3b1465",
+        "1587474260584-136574528ed5",
+        "1566378246598-5b11a0d486cc",
+        "1623039405147-547794f92e9e"
+      ],
+      "global": [
+        "1524661135-423995f22d0b",
+        "1521295121783-8a321d551ad2",
+        "1531266752426-aad472b7bbf4",
+        "1650526087824-163941841b52"
+      ],
+      "movies": [
+        "1574267432553-4b4628081c31",
+        "1762541693135-fb989de961e1",
+        "1635400138431-0bbde4d01484",
+        "1610901056511-31de499995f0"
+      ],
+      "celebs": [
+        "1790501028675-309615be2626",
+        "1681149341674-45fd772fd463",
+        "1614115866447-c9a299154650",
+        "1704283706381-9c5dfed3470d"
+      ],
+      "health": [
+        "1584735935682-2f2b69dff9d2",
+        "1638536532686-d610adfc8e5c",
+        "1623874228601-f4193c7b1818",
+        "1725289767222-3444016c70ce"
+      ],
+      "skin": [
+        "1608571423902-eed4a5ad8108",
+        "1785581778868-79100f7fe56c",
+        "1608068811588-3a67006b7489",
+        "1787569499510-ef18cc7ba7a5"
+      ],
+      "money": [
+        "1565371767810-ef913a6c8315",
+        "1565373679107-344d38dbf734",
+        "1611974789855-9c2a0a7236a3",
+        "1748335354035-1c0462335fce"
+      ],
+      "auto": [
+        "1542282088-fe8426682b8f",
+        "1763445727332-7c5c0e46e6e9",
+        "1556448851-9359658faa54",
+        "1763313299304-606adcbcc965"
+      ],
+      "sports": [
+        "1531415074968-036ba1b575da",
+        "1675693303492-9a5bc898bf94",
+        "1489944440615-453fc2b6a9a9",
+        "1543351611-58f69d7c1781"
+      ]
+    },
+    "byTopic": [
+      {
+        "words": [
+          "cricket",
+          "ipl",
+          "odi",
+          "t20",
+          "test match",
+          "wicket",
+          "bcci",
+          "ashes"
+        ],
+        "ids": [
+          "1531415074968-036ba1b575da",
+          "1675693303492-9a5bc898bf94",
+          "1774168062260-b0a1b63026ba",
+          "1663832952954-170d73947ba7"
+        ]
+      },
+      {
+        "words": [
+          "football",
+          "soccer",
+          "fifa",
+          "isl",
+          "premier league",
+          "la liga",
+          "messi",
+          "ronaldo"
+        ],
+        "ids": [
+          "1543351611-58f69d7c1781",
+          "1575830210841-25272641379b",
+          "1597600599980-d528ba24fe9d",
+          "1489944440615-453fc2b6a9a9"
+        ]
+      },
+      {
+        "words": [
+          "sensex",
+          "nifty",
+          "stock",
+          "stocks",
+          "shares",
+          "ipo",
+          "market",
+          "trading",
+          "crypto",
+          "bitcoin"
+        ],
+        "ids": [
+          "1611974789855-9c2a0a7236a3",
+          "1560221328-12fe60f83ab8",
+          "1773266110858-acb9b6c43b15",
+          "1767424196045-030bbde122a4"
+        ]
+      },
+      {
+        "words": [
+          "rupee",
+          "salary",
+          "tax",
+          "gst",
+          "budget",
+          "loan",
+          "emi",
+          "bank",
+          "savings"
+        ],
+        "ids": [
+          "1565371767810-ef913a6c8315",
+          "1565373679107-344d38dbf734",
+          "1565373679580-fc0cb538f49c",
+          "1748335354035-1c0462335fce"
+        ]
+      },
+      {
+        "words": [
+          "phone",
+          "smartphone",
+          "iphone",
+          "android",
+          "app",
+          "instagram",
+          "reels",
+          "whatsapp"
+        ],
+        "ids": [
+          "1722834228772-01d16b9bf83b",
+          "1714972384975-fbd4f19b1bb3",
+          "1557690267-fad2f168bb95"
+        ]
+      },
+      {
+        "words": [
+          "concert",
+          "song",
+          "album",
+          "singer",
+          "music"
+        ],
+        "ids": [
+          "1610901056511-31de499995f0",
+          "1657208431551-cbf415b8ef26",
+          "1681149341674-45fd772fd463"
+        ]
+      }
+    ]
+  },
+  "peoplePhotos": {
+    "note": "Free-licence photos of these public figures from Wikimedia Commons, shown with the photographer and licence. Only exact name matches; add names here as wiki_title + names.",
+    "people": [
+      {
+        "wiki": "Narendra Modi",
+        "names": [
+          "narendra modi",
+          "pm modi",
+          "modi"
+        ]
+      },
+      {
+        "wiki": "Rahul Gandhi",
+        "names": [
+          "rahul gandhi"
+        ]
+      },
+      {
+        "wiki": "Priyanka Gandhi",
+        "names": [
+          "priyanka gandhi"
+        ]
+      },
+      {
+        "wiki": "Amit Shah",
+        "names": [
+          "amit shah"
+        ]
+      },
+      {
+        "wiki": "Arvind Kejriwal",
+        "names": [
+          "arvind kejriwal",
+          "kejriwal"
+        ]
+      },
+      {
+        "wiki": "Mamata Banerjee",
+        "names": [
+          "mamata banerjee"
+        ]
+      },
+      {
+        "wiki": "Yogi Adityanath",
+        "names": [
+          "yogi adityanath",
+          "adityanath"
+        ]
+      },
+      {
+        "wiki": "Nirmala Sitharaman",
+        "names": [
+          "nirmala sitharaman",
+          "sitharaman"
+        ]
+      },
+      {
+        "wiki": "Droupadi Murmu",
+        "names": [
+          "droupadi murmu",
+          "president murmu"
+        ]
+      },
+      {
+        "wiki": "S. Jaishankar",
+        "names": [
+          "s jaishankar",
+          "jaishankar"
+        ]
+      },
+      {
+        "wiki": "Devendra Fadnavis",
+        "names": [
+          "devendra fadnavis",
+          "fadnavis"
+        ]
+      },
+      {
+        "wiki": "Eknath Shinde",
+        "names": [
+          "eknath shinde"
+        ]
+      },
+      {
+        "wiki": "Uddhav Thackeray",
+        "names": [
+          "uddhav thackeray"
+        ]
+      },
+      {
+        "wiki": "Shashi Tharoor",
+        "names": [
+          "shashi tharoor",
+          "tharoor"
+        ]
+      },
+      {
+        "wiki": "Mukesh Ambani",
+        "names": [
+          "mukesh ambani"
+        ]
+      },
+      {
+        "wiki": "Gautam Adani",
+        "names": [
+          "gautam adani"
+        ]
+      },
+      {
+        "wiki": "Elon Musk",
+        "names": [
+          "elon musk",
+          "musk"
+        ]
+      },
+      {
+        "wiki": "Sundar Pichai",
+        "names": [
+          "sundar pichai",
+          "pichai"
+        ]
+      },
+      {
+        "wiki": "Satya Nadella",
+        "names": [
+          "satya nadella",
+          "nadella"
+        ]
+      },
+      {
+        "wiki": "Donald Trump",
+        "names": [
+          "donald trump",
+          "trump"
+        ]
+      },
+      {
+        "wiki": "Vladimir Putin",
+        "names": [
+          "vladimir putin",
+          "putin"
+        ]
+      },
+      {
+        "wiki": "Xi Jinping",
+        "names": [
+          "xi jinping"
+        ]
+      },
+      {
+        "wiki": "Volodymyr Zelenskyy",
+        "names": [
+          "volodymyr zelenskyy",
+          "zelenskyy",
+          "zelensky"
+        ]
+      },
+      {
+        "wiki": "Benjamin Netanyahu",
+        "names": [
+          "benjamin netanyahu",
+          "netanyahu"
+        ]
+      },
+      {
+        "wiki": "Keir Starmer",
+        "names": [
+          "keir starmer",
+          "starmer"
+        ]
+      },
+      {
+        "wiki": "Emmanuel Macron",
+        "names": [
+          "emmanuel macron",
+          "macron"
+        ]
+      },
+      {
+        "wiki": "Virat Kohli",
+        "names": [
+          "virat kohli",
+          "kohli"
+        ]
+      },
+      {
+        "wiki": "Rohit Sharma",
+        "names": [
+          "rohit sharma"
+        ]
+      },
+      {
+        "wiki": "MS Dhoni",
+        "names": [
+          "ms dhoni",
+          "m s dhoni",
+          "dhoni"
+        ]
+      },
+      {
+        "wiki": "Jasprit Bumrah",
+        "names": [
+          "jasprit bumrah",
+          "bumrah"
+        ]
+      },
+      {
+        "wiki": "Shubman Gill",
+        "names": [
+          "shubman gill"
+        ]
+      },
+      {
+        "wiki": "Sachin Tendulkar",
+        "names": [
+          "sachin tendulkar"
+        ]
+      },
+      {
+        "wiki": "Hardik Pandya",
+        "names": [
+          "hardik pandya"
+        ]
+      },
+      {
+        "wiki": "Suryakumar Yadav",
+        "names": [
+          "suryakumar yadav",
+          "suryakumar"
+        ]
+      },
+      {
+        "wiki": "Smriti Mandhana",
+        "names": [
+          "smriti mandhana",
+          "mandhana"
+        ]
+      },
+      {
+        "wiki": "Neeraj Chopra",
+        "names": [
+          "neeraj chopra"
+        ]
+      },
+      {
+        "wiki": "Lionel Messi",
+        "names": [
+          "lionel messi",
+          "messi"
+        ]
+      },
+      {
+        "wiki": "Cristiano Ronaldo",
+        "names": [
+          "cristiano ronaldo"
+        ]
+      },
+      {
+        "wiki": "Shah Rukh Khan",
+        "names": [
+          "shah rukh khan",
+          "shahrukh khan",
+          "srk"
+        ]
+      },
+      {
+        "wiki": "Salman Khan",
+        "names": [
+          "salman khan"
+        ]
+      },
+      {
+        "wiki": "Amitabh Bachchan",
+        "names": [
+          "amitabh bachchan"
+        ]
+      },
+      {
+        "wiki": "Deepika Padukone",
+        "names": [
+          "deepika padukone"
+        ]
+      },
+      {
+        "wiki": "Alia Bhatt",
+        "names": [
+          "alia bhatt"
+        ]
+      },
+      {
+        "wiki": "Ranveer Singh",
+        "names": [
+          "ranveer singh"
+        ]
+      },
+      {
+        "wiki": "Ranbir Kapoor",
+        "names": [
+          "ranbir kapoor"
+        ]
+      },
+      {
+        "wiki": "Priyanka Chopra",
+        "names": [
+          "priyanka chopra"
+        ]
+      },
+      {
+        "wiki": "Katrina Kaif",
+        "names": [
+          "katrina kaif"
+        ]
+      },
+      {
+        "wiki": "Akshay Kumar",
+        "names": [
+          "akshay kumar"
+        ]
+      },
+      {
+        "wiki": "Diljit Dosanjh",
+        "names": [
+          "diljit dosanjh",
+          "diljit"
+        ]
+      },
+      {
+        "wiki": "A. R. Rahman",
+        "names": [
+          "a r rahman",
+          "ar rahman"
+        ]
+      },
+      {
+        "wiki": "Arijit Singh",
+        "names": [
+          "arijit singh"
+        ]
+      },
+      {
+        "wiki": "Taylor Swift",
+        "names": [
+          "taylor swift"
+        ]
+      }
+    ]
   }
 }
