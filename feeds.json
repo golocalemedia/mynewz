@@ -1,0 +1,880 @@
+{
+  "site": {
+    "name": "MyNewz",
+    "tagline": "Live news for you: what India is searching for, and the headlines behind it.",
+    "url": "https://www.mynewz.in",
+    "publisher": "Golocale Media AI LLP",
+    "contactEmail": "connect@mynewz.in",
+    "grievanceOfficer": "",
+    "city": "Mumbai, India"
+  },
+  "trends": {
+    "url": "https://trends.google.com/trending/rss?geo=IN",
+    "max": 25
+  },
+  "perCategory": 12,
+  "showImages": false,
+  "feeds": [
+    {
+      "cat": "genz",
+      "source": "Hindustan Times Trending",
+      "url": "https://www.hindustantimes.com/feeds/rss/trending/rssfeed.xml"
+    },
+    {
+      "cat": "general",
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/feeder/default.rss"
+    },
+    {
+      "cat": "global",
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/feeder/default.rss"
+    },
+    {
+      "cat": "movies",
+      "source": "The Indian Express",
+      "url": "https://indianexpress.com/section/entertainment/feed"
+    },
+    {
+      "cat": "celebs",
+      "source": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/feeds/rss/entertainment/rssfeed.xml"
+    },
+    {
+      "cat": "health",
+      "source": "The Hindu Fitness",
+      "url": "https://www.thehindu.com/life-and-style/fitness/feeder/default.rss"
+    },
+    {
+      "cat": "skin",
+      "source": "The Hindu Fashion",
+      "url": "https://www.thehindu.com/life-and-style/fashion/feeder/default.rss"
+    },
+    {
+      "cat": "money",
+      "source": "Mint Money",
+      "url": "https://www.livemint.com/rss/money"
+    },
+    {
+      "cat": "auto",
+      "source": "The Hindu Motoring",
+      "url": "https://www.thehindu.com/life-and-style/motoring/feeder/default.rss"
+    },
+    {
+      "cat": "sports",
+      "source": "The Indian Express",
+      "url": "https://indianexpress.com/section/sports/feed/"
+    },
+    {
+      "cat": "general",
+      "source": "NDTV",
+      "url": "https://feeds.feedburner.com/ndtvnews-top-stories"
+    },
+    {
+      "cat": "general",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206578"
+    },
+    {
+      "cat": "general",
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms"
+    },
+    {
+      "cat": "global",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311"
+    },
+    {
+      "cat": "global",
+      "source": "CNA Asia",
+      "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511"
+    },
+    {
+      "cat": "global",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206577"
+    },
+    {
+      "cat": "movies",
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/1081479906.cms"
+    },
+    {
+      "cat": "movies",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206749"
+    },
+    {
+      "cat": "celebs",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1207049"
+    },
+    {
+      "cat": "health",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206515"
+    },
+    {
+      "cat": "money",
+      "source": "Moneycontrol",
+      "url": "https://www.moneycontrol.com/rss/latestnews.xml"
+    },
+    {
+      "cat": "money",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206574"
+    },
+    {
+      "cat": "auto",
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/74317216.cms"
+    },
+    {
+      "cat": "auto",
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/1206689"
+    },
+    {
+      "cat": "sports",
+      "source": "NDTV Sports",
+      "url": "https://feeds.feedburner.com/ndtvsports-latest"
+    },
+    {
+      "cat": "sports",
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/4719148.cms"
+    }
+  ],
+  "keywords": {
+    "genz": [
+      "gen z",
+      "genz",
+      "bgmi",
+      "esports",
+      "gaming",
+      "gamer",
+      "instagram",
+      "reel",
+      "reels",
+      "influencer",
+      "creator",
+      "youtuber",
+      "spotify wrapped",
+      "k-pop",
+      "kpop",
+      "bts",
+      "meme",
+      "viral",
+      "internship",
+      "placement",
+      "college fest",
+      "cat result",
+      "jee",
+      "neet"
+    ],
+    "sports": [
+      "vs",
+      "cricket",
+      "ipl",
+      "t20",
+      "odi",
+      "test",
+      "match",
+      "score",
+      "fc",
+      "league",
+      "cup",
+      "csk",
+      "rcb",
+      "mi ",
+      "kkr",
+      "auction",
+      "football",
+      "kabaddi",
+      "hockey",
+      "tennis",
+      "badminton",
+      "olympic",
+      "wpl",
+      "bcci"
+    ],
+    "money": [
+      "ipo",
+      "allotment",
+      "gmp",
+      "sip",
+      "mutual fund",
+      "sensex",
+      "nifty",
+      "share price",
+      "stock",
+      "gold rate",
+      "silver rate",
+      "salary",
+      "tax",
+      "itr",
+      "pf",
+      "epfo",
+      "loan",
+      "emi",
+      "upi",
+      "crypto",
+      "bitcoin"
+    ],
+    "movies": [
+      "movie",
+      "film",
+      "box office",
+      "ott",
+      "netflix",
+      "prime video",
+      "jiohotstar",
+      "zee5",
+      "trailer",
+      "song",
+      "album",
+      "concert",
+      "release",
+      "review",
+      "rating",
+      "collection"
+    ],
+    "celebs": [
+      "wedding",
+      "marry",
+      "married",
+      "engaged",
+      "divorce",
+      "dating",
+      "baby",
+      "actor",
+      "actress",
+      "star",
+      "bigg boss",
+      "instagram post"
+    ],
+    "auto": [
+      "car",
+      "bike",
+      "suv",
+      "ev ",
+      "electric vehicle",
+      "launch price",
+      "mahindra",
+      "tata motors",
+      "maruti",
+      "hyundai",
+      "toyota",
+      "honda",
+      "royal enfield",
+      "bajaj",
+      "tvs",
+      "ola electric"
+    ],
+    "health": [
+      "weight loss",
+      "fat loss",
+      "belly fat",
+      "diet",
+      "workout",
+      "fitness",
+      "calorie",
+      "protein"
+    ],
+    "skin": [
+      "skin",
+      "skincare",
+      "acne",
+      "sunscreen",
+      "pigmentation",
+      "glow",
+      "derma"
+    ],
+    "global": [
+      "trump",
+      "us ",
+      "china",
+      "pakistan",
+      "ukraine",
+      "russia",
+      "israel",
+      "gaza",
+      "un ",
+      "world",
+      "global",
+      "nasa"
+    ],
+    "general": []
+  },
+  "adsTxt": [
+    "# Paste the google.com line from Ad Manager (Admin > Ads.txt management > Web ads.txt), e.g. google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0"
+  ],
+  "ads": {
+    "network": "1063105",
+    "units": {
+      "ad-leaderboard": {
+        "unit": "mynewz_leaderboard",
+        "sizes": [
+          [
+            728,
+            90
+          ],
+          [
+            320,
+            50
+          ]
+        ]
+      },
+      "ad-mrec-1": {
+        "unit": "mynewz_mrec_1",
+        "sizes": [
+          [
+            300,
+            250
+          ]
+        ]
+      },
+      "ad-mrec-2": {
+        "unit": "mynewz_mrec_2",
+        "sizes": [
+          [
+            300,
+            250
+          ]
+        ]
+      },
+      "ad-1x1": {
+        "unit": "mynewz_1x1",
+        "sizes": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "stockImages": {
+    "note": "Free photos from Unsplash, used under the Unsplash License (free for commercial use, no credit required). Representative pictures only.",
+    "base": "https://images.unsplash.com/photo-",
+    "params": "?auto=format&fit=crop&w=1000&q=70",
+    "byCategory": {
+      "genz": [
+        "1722834228772-01d16b9bf83b",
+        "1714972384975-fbd4f19b1bb3",
+        "1583120371797-60dfd58f573a",
+        "1657208431551-cbf415b8ef26"
+      ],
+      "general": [
+        "1705927122615-02dcef3b1465",
+        "1587474260584-136574528ed5",
+        "1566378246598-5b11a0d486cc",
+        "1623039405147-547794f92e9e"
+      ],
+      "global": [
+        "1524661135-423995f22d0b",
+        "1521295121783-8a321d551ad2",
+        "1531266752426-aad472b7bbf4",
+        "1650526087824-163941841b52"
+      ],
+      "movies": [
+        "1574267432553-4b4628081c31",
+        "1762541693135-fb989de961e1",
+        "1635400138431-0bbde4d01484",
+        "1610901056511-31de499995f0"
+      ],
+      "celebs": [
+        "1790501028675-309615be2626",
+        "1681149341674-45fd772fd463",
+        "1614115866447-c9a299154650",
+        "1704283706381-9c5dfed3470d"
+      ],
+      "health": [
+        "1584735935682-2f2b69dff9d2",
+        "1638536532686-d610adfc8e5c",
+        "1623874228601-f4193c7b1818",
+        "1725289767222-3444016c70ce"
+      ],
+      "skin": [
+        "1608571423902-eed4a5ad8108",
+        "1785581778868-79100f7fe56c",
+        "1608068811588-3a67006b7489",
+        "1787569499510-ef18cc7ba7a5"
+      ],
+      "money": [
+        "1565371767810-ef913a6c8315",
+        "1565373679107-344d38dbf734",
+        "1611974789855-9c2a0a7236a3",
+        "1748335354035-1c0462335fce"
+      ],
+      "auto": [
+        "1542282088-fe8426682b8f",
+        "1763445727332-7c5c0e46e6e9",
+        "1556448851-9359658faa54",
+        "1763313299304-606adcbcc965"
+      ],
+      "sports": [
+        "1531415074968-036ba1b575da",
+        "1675693303492-9a5bc898bf94",
+        "1489944440615-453fc2b6a9a9",
+        "1543351611-58f69d7c1781"
+      ]
+    },
+    "byTopic": [
+      {
+        "words": [
+          "cricket",
+          "ipl",
+          "odi",
+          "t20",
+          "test match",
+          "wicket",
+          "bcci",
+          "ashes"
+        ],
+        "ids": [
+          "1531415074968-036ba1b575da",
+          "1675693303492-9a5bc898bf94",
+          "1774168062260-b0a1b63026ba",
+          "1663832952954-170d73947ba7"
+        ]
+      },
+      {
+        "words": [
+          "football",
+          "soccer",
+          "fifa",
+          "isl",
+          "premier league",
+          "la liga",
+          "messi",
+          "ronaldo"
+        ],
+        "ids": [
+          "1543351611-58f69d7c1781",
+          "1575830210841-25272641379b",
+          "1597600599980-d528ba24fe9d",
+          "1489944440615-453fc2b6a9a9"
+        ]
+      },
+      {
+        "words": [
+          "sensex",
+          "nifty",
+          "stock",
+          "stocks",
+          "shares",
+          "ipo",
+          "market",
+          "trading",
+          "crypto",
+          "bitcoin"
+        ],
+        "ids": [
+          "1611974789855-9c2a0a7236a3",
+          "1560221328-12fe60f83ab8",
+          "1773266110858-acb9b6c43b15",
+          "1767424196045-030bbde122a4"
+        ]
+      },
+      {
+        "words": [
+          "rupee",
+          "salary",
+          "tax",
+          "gst",
+          "budget",
+          "loan",
+          "emi",
+          "bank",
+          "savings"
+        ],
+        "ids": [
+          "1565371767810-ef913a6c8315",
+          "1565373679107-344d38dbf734",
+          "1565373679580-fc0cb538f49c",
+          "1748335354035-1c0462335fce"
+        ]
+      },
+      {
+        "words": [
+          "phone",
+          "smartphone",
+          "iphone",
+          "android",
+          "app",
+          "instagram",
+          "reels",
+          "whatsapp"
+        ],
+        "ids": [
+          "1722834228772-01d16b9bf83b",
+          "1714972384975-fbd4f19b1bb3",
+          "1557690267-fad2f168bb95"
+        ]
+      },
+      {
+        "words": [
+          "concert",
+          "song",
+          "album",
+          "singer",
+          "music"
+        ],
+        "ids": [
+          "1610901056511-31de499995f0",
+          "1657208431551-cbf415b8ef26",
+          "1681149341674-45fd772fd463"
+        ]
+      }
+    ]
+  },
+  "peoplePhotos": {
+    "note": "Free-licence photos of these public figures from Wikimedia Commons, shown with the photographer and licence. Only exact name matches; add names here as wiki_title + names.",
+    "people": [
+      {
+        "wiki": "Narendra Modi",
+        "names": [
+          "narendra modi",
+          "pm modi",
+          "modi"
+        ]
+      },
+      {
+        "wiki": "Rahul Gandhi",
+        "names": [
+          "rahul gandhi"
+        ]
+      },
+      {
+        "wiki": "Priyanka Gandhi",
+        "names": [
+          "priyanka gandhi"
+        ]
+      },
+      {
+        "wiki": "Amit Shah",
+        "names": [
+          "amit shah"
+        ]
+      },
+      {
+        "wiki": "Arvind Kejriwal",
+        "names": [
+          "arvind kejriwal",
+          "kejriwal"
+        ]
+      },
+      {
+        "wiki": "Mamata Banerjee",
+        "names": [
+          "mamata banerjee"
+        ]
+      },
+      {
+        "wiki": "Yogi Adityanath",
+        "names": [
+          "yogi adityanath",
+          "adityanath"
+        ]
+      },
+      {
+        "wiki": "Nirmala Sitharaman",
+        "names": [
+          "nirmala sitharaman",
+          "sitharaman"
+        ]
+      },
+      {
+        "wiki": "Droupadi Murmu",
+        "names": [
+          "droupadi murmu",
+          "president murmu"
+        ]
+      },
+      {
+        "wiki": "S. Jaishankar",
+        "names": [
+          "s jaishankar",
+          "jaishankar"
+        ]
+      },
+      {
+        "wiki": "Devendra Fadnavis",
+        "names": [
+          "devendra fadnavis",
+          "fadnavis"
+        ]
+      },
+      {
+        "wiki": "Eknath Shinde",
+        "names": [
+          "eknath shinde"
+        ]
+      },
+      {
+        "wiki": "Uddhav Thackeray",
+        "names": [
+          "uddhav thackeray"
+        ]
+      },
+      {
+        "wiki": "Shashi Tharoor",
+        "names": [
+          "shashi tharoor",
+          "tharoor"
+        ]
+      },
+      {
+        "wiki": "Mukesh Ambani",
+        "names": [
+          "mukesh ambani"
+        ]
+      },
+      {
+        "wiki": "Gautam Adani",
+        "names": [
+          "gautam adani"
+        ]
+      },
+      {
+        "wiki": "Elon Musk",
+        "names": [
+          "elon musk",
+          "musk"
+        ]
+      },
+      {
+        "wiki": "Sundar Pichai",
+        "names": [
+          "sundar pichai",
+          "pichai"
+        ]
+      },
+      {
+        "wiki": "Satya Nadella",
+        "names": [
+          "satya nadella",
+          "nadella"
+        ]
+      },
+      {
+        "wiki": "Donald Trump",
+        "names": [
+          "donald trump",
+          "trump"
+        ]
+      },
+      {
+        "wiki": "Vladimir Putin",
+        "names": [
+          "vladimir putin",
+          "putin"
+        ]
+      },
+      {
+        "wiki": "Xi Jinping",
+        "names": [
+          "xi jinping"
+        ]
+      },
+      {
+        "wiki": "Volodymyr Zelenskyy",
+        "names": [
+          "volodymyr zelenskyy",
+          "zelenskyy",
+          "zelensky"
+        ]
+      },
+      {
+        "wiki": "Benjamin Netanyahu",
+        "names": [
+          "benjamin netanyahu",
+          "netanyahu"
+        ]
+      },
+      {
+        "wiki": "Keir Starmer",
+        "names": [
+          "keir starmer",
+          "starmer"
+        ]
+      },
+      {
+        "wiki": "Emmanuel Macron",
+        "names": [
+          "emmanuel macron",
+          "macron"
+        ]
+      },
+      {
+        "wiki": "Virat Kohli",
+        "names": [
+          "virat kohli",
+          "kohli"
+        ]
+      },
+      {
+        "wiki": "Rohit Sharma",
+        "names": [
+          "rohit sharma"
+        ]
+      },
+      {
+        "wiki": "MS Dhoni",
+        "names": [
+          "ms dhoni",
+          "m s dhoni",
+          "dhoni"
+        ]
+      },
+      {
+        "wiki": "Jasprit Bumrah",
+        "names": [
+          "jasprit bumrah",
+          "bumrah"
+        ]
+      },
+      {
+        "wiki": "Shubman Gill",
+        "names": [
+          "shubman gill"
+        ]
+      },
+      {
+        "wiki": "Sachin Tendulkar",
+        "names": [
+          "sachin tendulkar"
+        ]
+      },
+      {
+        "wiki": "Hardik Pandya",
+        "names": [
+          "hardik pandya"
+        ]
+      },
+      {
+        "wiki": "Suryakumar Yadav",
+        "names": [
+          "suryakumar yadav",
+          "suryakumar"
+        ]
+      },
+      {
+        "wiki": "Smriti Mandhana",
+        "names": [
+          "smriti mandhana",
+          "mandhana"
+        ]
+      },
+      {
+        "wiki": "Neeraj Chopra",
+        "names": [
+          "neeraj chopra"
+        ]
+      },
+      {
+        "wiki": "Lionel Messi",
+        "names": [
+          "lionel messi",
+          "messi"
+        ]
+      },
+      {
+        "wiki": "Cristiano Ronaldo",
+        "names": [
+          "cristiano ronaldo"
+        ]
+      },
+      {
+        "wiki": "Shah Rukh Khan",
+        "names": [
+          "shah rukh khan",
+          "shahrukh khan",
+          "srk"
+        ]
+      },
+      {
+        "wiki": "Salman Khan",
+        "names": [
+          "salman khan"
+        ]
+      },
+      {
+        "wiki": "Amitabh Bachchan",
+        "names": [
+          "amitabh bachchan"
+        ]
+      },
+      {
+        "wiki": "Deepika Padukone",
+        "names": [
+          "deepika padukone"
+        ]
+      },
+      {
+        "wiki": "Alia Bhatt",
+        "names": [
+          "alia bhatt"
+        ]
+      },
+      {
+        "wiki": "Ranveer Singh",
+        "names": [
+          "ranveer singh"
+        ]
+      },
+      {
+        "wiki": "Ranbir Kapoor",
+        "names": [
+          "ranbir kapoor"
+        ]
+      },
+      {
+        "wiki": "Priyanka Chopra",
+        "names": [
+          "priyanka chopra"
+        ]
+      },
+      {
+        "wiki": "Katrina Kaif",
+        "names": [
+          "katrina kaif"
+        ]
+      },
+      {
+        "wiki": "Akshay Kumar",
+        "names": [
+          "akshay kumar"
+        ]
+      },
+      {
+        "wiki": "Diljit Dosanjh",
+        "names": [
+          "diljit dosanjh",
+          "diljit"
+        ]
+      },
+      {
+        "wiki": "A. R. Rahman",
+        "names": [
+          "a r rahman",
+          "ar rahman"
+        ]
+      },
+      {
+        "wiki": "Arijit Singh",
+        "names": [
+          "arijit singh"
+        ]
+      },
+      {
+        "wiki": "Taylor Swift",
+        "names": [
+          "taylor swift"
+        ]
+      }
+    ]
+  }
+}

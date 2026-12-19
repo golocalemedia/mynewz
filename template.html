@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyNewz: Live Trending News in India</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2072%2072%22%3E%3Crect%20width=%2272%22%20height=%2272%22%20rx=%2218%22%20fill=%22%230F2A33%22/%3E%3Cg%20transform=%22translate%284%2C14%29%20scale%280.56%29%22%3E%3Cg%20transform=%22translate%2810%2C0%29%20skewX%28-10%29%22%3E%3Cpath%20d=%22M8.64%2066.0V38.0H18.439999999999998L23.28%2062.4H24.0L28.84%2038.0H38.64V66.0H33.519999999999996V41.879999999999995H32.8L28.0%2066.0H19.28L14.48%2041.879999999999995H13.76V66.0ZM42.92%2066.0V38.0H52.96L58.52%2062.4H59.24V38.0H64.44V66.0H54.400000000000006L48.84%2041.599999999999994H48.120000000000005V66.0Z%22%20fill=%22%23ffffff%22/%3E%3Cpath%20d=%22M72%2038%20H92%20M72%2066%20H94%20M72%2066%20L92%2038%22%20fill=%22none%22%20stroke=%22%2385CED1%22%20stroke-width=%227%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M92%2038%20L101.0%2025.5%22%20fill=%22none%22%20stroke=%22%2385CED1%22%20stroke-width=%227%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M103.4%2034.0%20L104.8%2020.1%20L92.0%2025.9Z%22%20fill=%22%2385CED1%22%20stroke=%22%2385CED1%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="Live trending news in India: what India is searching for right now, and the headlines behind it: news, global, movies and music, celebs, Gen Z, fitness, skin care, money, auto and sports.">
+<!--ADS-HEAD--><!-- Google Ad Manager tags are added here by build.mjs on the live site (network and ad units in feeds.json). Not loaded in the prototype. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700&family=Noto+Sans+Telugu:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#111418);--card:light-dark(#ffffff,#1a1e24);--ink:light-dark(#16191e,#eceff2);--sub:light-dark(#4a5461,#b5bec9);--line:light-dark(#e1e4e8,#2c333c);--soft:light-dark(#eef0f2,#21272e);--red:#0b5e63;--redink:#ffffff;--red2:light-dark(#0b5e63,#85ced1);--y:#ffd84a;--acc:light-dark(#0b5e63,#85ced1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,"Noto Sans Devanagari","Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+/* top strip */
+.strip{background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}
+.strip .wrap{display:flex;align-items:center;gap:16px;height:44px}
+.strip .tag{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{position:relative;width:min(300px,46vw)}
+.search input{width:100%;height:34px;border:1px solid var(--line);border-radius:17px;background:var(--soft);color:var(--ink);font:inherit;font-size:15px;padding:0 38px 0 14px}
+.search input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.search kbd{position:absolute;right:10px;top:7px;font:12px Manrope;color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+/* masthead with leaderboard beside the logo */
+.mast{background:var(--card)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.logo svg{width:1.93em;height:1em;flex:none;color:var(--ink)}
+.logo b{color:var(--ink);font-weight:800}.logo span{font-weight:800}
+.logo small{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--sub);margin-top:4px}
+@media(max-width:1000px){.mast .wrap{flex-direction:column;align-items:flex-start}.strip .tag{display:none}}
+/* red category bar, sticky */
+.nav{position:sticky;top:0;z-index:5;background:var(--red);color:var(--redink);box-shadow:0 2px 8px rgb(0 0 0/.15)}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:flex;align-items:center;height:48px;padding:0 14px;font-weight:700;font-size:15px;border-bottom:3px solid transparent}
+.nav a:hover{background:rgb(0 0 0/.18)}
+.nav a[aria-current=page]{background:rgb(0 0 0/.28);border-bottom-color:var(--y)}
+.nav a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+/* trending ticker */
+.ticker{background:var(--card);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+.ticker .wrap{display:flex;gap:14px;align-items:center;height:40px}
+.ticker b{background:var(--red);color:var(--redink);padding:3px 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;flex:none}
+.track{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.track div{display:inline-flex;gap:34px;animation:run 70s linear infinite}
+.track a:hover{text-decoration:underline}.track em{font-style:normal;color:var(--sub);margin-left:6px;font-size:13px}
+.ticker:hover .track div{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+/* IAB ad slots: fixed sizes so the page never jumps when an ad loads */
+.ad-slot{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ad-slot>small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.ad-box{width:var(--w);height:var(--h);max-width:100%;border:1px dashed var(--line);border-radius:4px;display:grid;place-items:center;color:var(--sub);font-size:14px;text-align:center;background:repeating-linear-gradient(45deg,transparent 0 12px,var(--soft) 12px 24px)}
+.ad-lb{--w:728px;--h:90px}
+@media(max-width:760px){.ad-lb{--w:320px;--h:50px}.ad-lb .lg{display:none}.mast .ad-slot{align-self:center}}
+@media(min-width:761px){.ad-lb .sm{display:none}}
+.ad-mrec{--w:300px;--h:250px}
+.ad-box.live{border:0;background:none;display:block}
+.ad-px{--w:1px;--h:1px;position:absolute;left:0;top:0;border:0;background:none;overflow:hidden}
+/* sample pictures: drawn art stands in for photos; a real photo, when the feed has one, covers it */
+.pic{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 22%,hsl(var(--h) 80% 62%/.55),transparent 42%),radial-gradient(circle at 12% 88%,hsl(calc(var(--h) + 40) 80% 55%/.45),transparent 46%),linear-gradient(135deg,hsl(var(--h) 62% 34%),hsl(calc(var(--h) + 25) 70% 16%));aspect-ratio:16/9}
+.pic svg{position:absolute;inset:0;margin:auto;width:38%;height:auto;max-height:70%;color:rgb(255 255 255/.32);fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic img.face{object-position:50% 22%}
+.pic .cr{position:absolute;left:0;right:0;top:0;z-index:2;padding:2px 6px;font-size:10px;line-height:1.3;color:#fff;background:rgb(0 0 0/.55);text-align:right;overflow-wrap:anywhere}
+/* kicker label */
+.k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:light-dark(hsl(var(--h) 80% 22%),hsl(var(--h) 90% 82%))}
+.meta{font-size:14px;color:var(--sub)}
+.new{background:var(--y);color:#16191e;border-radius:3px;padding:0 6px;font-weight:800;font-size:12px;margin-left:6px;letter-spacing:.04em}
+mark{background:var(--y);color:#16191e;border-radius:2px;padding:0 2px}
+/* hero: slideshow plus top stories */
+.hero{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:22px;margin:20px 0 8px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero:has(>:only-child){grid-template-columns:minmax(0,1fr)}
+.car{position:relative;border-radius:6px;overflow:hidden;background:#000;color:#fff;touch-action:pan-y}
+.car-track{display:flex;transition:transform .5s ease}
+.slide{flex:0 0 100%;position:relative}
+.slide .pic{aspect-ratio:16/9}
+@media(max-width:600px){.slide .pic{aspect-ratio:4/3}}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,3vw,32px);padding-bottom:clamp(40px,5vw,52px);background:linear-gradient(transparent,rgb(0 0 0/.55) 25%,rgb(0 0 0/.88))}
+.cap .k{color:#fff;background:var(--red);padding:3px 8px;display:inline-block}
+.cap h2{margin:10px 0 6px;font-size:clamp(21px,3.2vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.cap h2 a:hover{text-decoration:underline}
+.cap .meta{color:#e8e8e8}
+.cap .meta b{color:#fff}
+.car-btn{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:22px;border:0;background:rgb(0 0 0/.55);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.car-btn:hover{background:rgb(0 0 0/.8)}
+.car-btn.prev{left:12px}.car-btn.next{right:12px}
+.car-ctl{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:5px;border:0;padding:0;background:rgb(255 255 255/.5);cursor:pointer;transition:width .2s}
+.dot[aria-current=true]{width:26px;background:#fff}
+.pause{margin-left:8px;height:26px;padding:0 10px;border-radius:13px;border:1px solid rgb(255 255 255/.6);background:transparent;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.car button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.tops{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 16px}
+.tops h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:12px 0 4px;color:var(--red2)}
+.mini{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.mini:first-of-type{border-top:0}
+.mini .pic{border-radius:4px}
+.mini h4{margin:2px 0 0;font-size:15px;line-height:1.35;font-weight:700}
+.mini h4 a:hover,.card h3 a:hover,.blk li a:hover,.most a:hover{color:var(--acc)}
+/* body: stories plus sidebar */
+.body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding:8px 0 48px}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 6px;border-bottom:2px solid var(--line)}
+.sec h2{margin:0 0 -2px;padding-bottom:8px;border-bottom:3px solid var(--red);font-size:clamp(19px,2.2vw,22px);font-weight:800;letter-spacing:-.01em}
+.sec span,.sec a{font-size:14px;font-weight:700;color:var(--sub)}.sec a:hover{color:var(--ink)}
+.intro{font-size:15px;color:var(--sub);margin:10px 0 0}
+.snap{font-size:14px;color:var(--sub);margin:16px 0 0}
+.card{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line);animation:in .25s ease both}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.card .pic{border-radius:4px}
+.card h3{margin:6px 0 6px;font-size:clamp(18px,2vw,21px);line-height:1.3;font-weight:800;letter-spacing:-.01em}
+.card ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:15px}
+.card li a{font-weight:600}.card li a:hover{color:var(--acc)}
+.card .go{display:inline-block;margin-top:8px;font-size:14px;font-weight:800;color:var(--acc)}
+.card .go:hover{text-decoration:underline}
+@media(max-width:600px){.card{grid-template-columns:120px minmax(0,1fr);gap:12px}.card h3{font-size:17px}.card ul{display:none}}
+a.read{color:var(--sub)!important;font-weight:500!important}
+.spons{background:var(--soft);border-radius:6px;padding:16px;margin:14px 0}
+.spons h3{font-size:17px;margin:0 0 4px}.spons p{margin:0;font-size:14px;color:var(--sub)}
+.more-btn{margin:16px 0 0;height:44px;padding:0 22px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer}
+.more-btn:hover{background:var(--soft)}
+.empty{padding:40px 0;color:var(--sub);text-align:center}
+/* category blocks */
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:14px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.blk>h3{margin:0;padding:12px 14px;font-size:16px;font-weight:800;border-top:4px solid hsl(var(--h) 65% 40%);display:flex;justify-content:space-between;gap:8px}
+.blk>h3 a:hover{color:var(--acc)}.blk>h3 small{font-weight:600;color:var(--sub);font-size:12px}
+.blk .lead-a{display:block;padding:0 14px}
+.blk .lead-a .pic{border-radius:4px}
+.blk .lead-a strong{display:block;margin:10px 0 2px;font-size:16px;line-height:1.35}
+.blk ul{list-style:none;margin:6px 0 0;padding:0 14px}
+.blk li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.blk li a{font-weight:700}
+.blk .more{margin-top:auto;padding:10px 14px 14px;font-size:14px;font-weight:800;color:var(--acc)}
+/* sidebar */
+aside{display:flex;flex-direction:column;gap:22px;padding-top:26px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.box h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;color:var(--red2)}
+.box p{font-size:14px;color:var(--sub);margin:0 0 12px}
+.box input{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 12px;margin-bottom:8px}
+.btn{width:100%;height:46px;border:0;border-radius:6px;background:var(--red);color:var(--redink);font-weight:800;font-size:15px;cursor:pointer}
+.btn.wa{background:#0d6630;color:#fff;margin-top:8px}
+.btn:focus-visible,.more-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ok{font-size:14px;color:var(--sub);min-height:1em;margin:6px 0 0}
+.most ol{list-style:none;margin:0;padding:0;counter-reset:m}
+.most li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);counter-increment:m}
+.most li:first-child{border-top:0}
+.most li::before{content:counter(m);font-size:22px;font-weight:800;color:var(--red2);line-height:1.1}
+.most a{font-weight:700;font-size:15px;text-transform:capitalize;line-height:1.35}
+.most span{display:block;font-size:13px;color:var(--sub)}
+.sticky{position:sticky;top:64px}
+@media(max-width:900px){.sticky{position:static}}
+.note{font-size:14px;color:var(--sub);margin:4px 0 0}
+footer{background:#14171b;color:#c9d0d8;padding:32px 0 48px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+footer h4{color:#fff;margin:0 0 8px;font-size:15px}
+footer a{display:block;padding:3px 0}footer a:hover{color:#fff;text-decoration:underline}
+footer .note{color:#c9d0d8;margin-top:24px}
+.top-btn{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:24px;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+.top-btn.on{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span id="today"></span><span class="tag">· What India is searching for, and the headlines behind it</span><label class="search"><span hidden>Search news</span><input id="q" type="search" placeholder="Search news" autocomplete="off"><kbd>/</kbd></label></div></div>
+<div class="mast"><div class="wrap">
+ <a class="logo" href="#all" aria-label="MyNewz home"><svg class="mnz" viewBox="2 13 116 60" aria-hidden="true"><g transform="translate(10,0) skewX(-10)"><path d="M8.64 66.0V38.0H18.439999999999998L23.28 62.4H24.0L28.84 38.0H38.64V66.0H33.519999999999996V41.879999999999995H32.8L28.0 66.0H19.28L14.48 41.879999999999995H13.76V66.0ZM42.92 66.0V38.0H52.96L58.52 62.4H59.24V38.0H64.44V66.0H54.400000000000006L48.84 41.599999999999994H48.120000000000005V66.0Z" fill="currentColor"/><path d="M72 38 H92 M72 66 H94 M72 66 L92 38" fill="none" stroke="#85CED1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 38 L101.0 25.5" fill="none" stroke="#85CED1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.4 34.0 L104.8 20.1 L92.0 25.9Z" fill="#85CED1" stroke="#85CED1" stroke-width="2" stroke-linejoin="round"/></g></svg><div><b>My</b><span>Newz</span><small>Live news for you</small></div></a>
+ <!-- IAB leaderboard: 728x90 on desktop and tablet, 320x50 mobile banner on phones -->
+ <div class="ad-slot" data-ad="leaderboard" data-sizes="728x90|320x50"><small>Advertisement</small><div class="ad-box ad-lb" id="ad-leaderboard"><span class="lg">Leaderboard · 728 × 90</span><span class="sm">Mobile banner · 320 × 50</span></div></div>
+</div></div>
+<nav class="nav" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
+<div class="ticker"><div class="wrap"><b>Trending</b><div class="track"><div id="tick"></div></div></div></div>
+
+<div class="wrap">
+ <section class="hero" id="hero" aria-label="Top stories"></section>
+ <div class="body">
+  <main id="feed" aria-live="polite"></main>
+  <aside>
+   <!-- IAB MREC 1 of 2: 300x250 -->
+   <div class="ad-slot" data-ad="mrec-1" data-sizes="300x250"><small>Advertisement</small><div class="ad-box ad-mrec" id="ad-mrec-1">MREC · 300 × 250</div></div>
+   <div class="box most"><h3>Most searched in India</h3><ol id="most"></ol><p class="note" id="snap"></p></div>
+   <div class="box">
+    <h3>Advertise on MyNewz</h3>
+    <p>Reach young India where it searches. Banner and partnership spots are open.</p>
+    <a class="btn" href="/contact.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Advertise with us</a>
+   </div>
+   <!-- IAB MREC 2 of 2: 300x250, stays in view on desktop -->
+   <div class="ad-slot sticky" data-ad="mrec-2" data-sizes="300x250"><small>Advertisement</small><div class="ad-box ad-mrec" id="ad-mrec-2">MREC · 300 × 250</div></div>
+  </aside>
+ </div>
+</div>
+
+<footer>
+ <div class="wrap cols">
+  <div><h4>MyNewz</h4>What India is searching for through the day, with the headlines behind it. Every headline links to the publisher that reported it.</div>
+  <div><h4>Categories</h4><div id="flinks"></div></div>
+  <div><h4>About</h4><a href="#about">How trends are picked</a><a href="#about">Advertise with us</a><a href="#about">Grievance officer</a><a href="#about">Privacy</a></div>
+ </div>
+ <div class="wrap"><p class="note" id="about">MyNewz is published by Golocale Media AI LLP. This is a prototype. Trends, volumes and timings are real, from Google Trends India on 17 Dec 2026, and headlines are real and link to their publishers. The pictures are drawn stand-ins; the live site shows the news photo from the feed where it has one. Fitness and skin tips are general reading, not medical advice. The ad slots, sponsor slot and sign-ups are samples.</p></div>
+</footer>
+<button class="top-btn" id="up" aria-label="Back to top">↑</button>
+
+<script>
+/*DATA*/
+{
+const CATS={all:"Home",genz:"Gen Z",general:"General affairs",global:"Global news",movies:"Movies & music",celebs:"Celeb scoops",health:"Fat loss & fitness",skin:"Skin care",money:"Quick finance",auto:"Auto",sports:"Sports"};
+const INTRO={genz:"Creators, gaming, viral reels, music charts, jobs and money moves that India's Gen Z is talking about.",general:"India's politics, Parliament and public life.",global:"The world stories Indians are reading.",movies:"Box office, OTT drops, trailers and music.",celebs:"Weddings, rumours and star moments.",health:"Practical fat-loss and fitness tips from Indian health desks. General reading, not medical advice.",skin:"Dermatologist-backed skin care for Indian weather. General reading, not medical advice.",money:"SIPs, IPOs and money moves for young earners. Not investment advice.",auto:"New cars, bikes and EV launches in India.",sports:"Cricket first, plus football and everything else India is following."};
+const HUE={genz:308,general:218,global:192,movies:330,celebs:282,health:158,skin:14,money:38,auto:238,sports:122};
+const ICON={
+ genz:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8"/>',
+ general:'<path d="M3 21h18M5 21V11M9.5 21V11M14.5 21V11M19 21V11M2.5 10 12 4l9.5 6z"/>',
+ global:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/>',
+ movies:'<path d="M4 10h16v10H4zM4 10l1-4.5 15-.5.5 4.5M9 5.3 8 10M14 5.1l-1 4.9M18.5 5l-1 5"/>',
+ celebs:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ health:'<path d="M20.5 9.2A4.7 4.7 0 0 0 12 6a4.7 4.7 0 0 0-8.5 3.2C3.5 14.5 12 20 12 20s8.5-5.5 8.5-10.8z"/><path d="M5 12.5h3.5l1.5-2.5 2.5 5 1.5-2.5H19"/>',
+ skin:'<path d="M12 3.5C8.6 8 6.2 11.2 6.2 14.3a5.8 5.8 0 0 0 11.6 0c0-3.1-2.4-6.3-5.8-10.8z"/><path d="M19 3v4M17 5h4"/>',
+ money:'<path d="M7 4.5h10M7 8.5h10M8.5 4.5c5.5 0 5.5 8 0 8H7l8.5 7"/>',
+ auto:'<path d="M3 16.5v-3.5l2.2-5h13.6l2.2 5v3.5zM3 13h18"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+ sports:'<circle cx="16.5" cy="16.5" r="4"/><path d="M13.7 13.7c1.6.5 2.8 1.6 3.4 3.4M3.5 4.5l1-1 9 9-1 1zM12.5 13.5 10 16"/>'
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const read=new Set(store('mynewz-read',[]));
+let cat=location.hash.slice(1) in CATS?location.hash.slice(1):'all',q='',showAll=false;
+const fmt=v=>v>=1e6?(v/1e6)+'M+':v>=1e3?(v/1e3)+'K+':v+'+';
+const gnews=t=>'https://news.google.com/search?q='+encodeURIComponent(t)+'&hl=en-IN&gl=IN&ceid=IN:en';
+// one story per trending search (its first headline), plus the category headlines
+const trends=TR.map(([term,v,h,c,news,img,cr],i)=>{const n=news[0];return{key:'t'+i,term,v,h,c,img,cr,has:!!n,t:n?n[0]:term,s:n?n[1]:'Google News',u:n?n[2]:gnews(term),rel:news.slice(1,3),reg:/[^\u0000-\u024f]/.test(term)}}).sort((a,b)=>b.v-a.v);
+const heads=ST.map(([c,t,s,u,img,cr],j)=>({key:'h'+j,c,t,s,u,img,cr,rel:[]}));
+const hi=t=>{const e=esc(t);if(!q)return e;const r=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return e.replace(r,'<mark>$1</mark>')};
+const hue=s=>HUE[s.c]+(([...s.key].reduce((a,c)=>a+c.charCodeAt(0),0)%5)-2)*9;
+const A=(u,cls,inner,extra='')=>`<a class="${read.has(u)?'read ':''}${cls}" href="${esc(u)}" target="_blank" rel="noopener" data-u="${esc(u)}"${extra}>${inner}</a>`;
+const pic=s=>`<div class="pic" style="--h:${hue(s)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[s.c]}</svg>${s.img?`<img src="${esc(s.img)}" alt="" loading="lazy"${s.cr?' class="face"':''}>`+(s.cr?`<span class="cr">${esc(s.cr)}</span>`:''):''}</div>`;
+const picLink=s=>A(s.u,'',pic(s),' tabindex="-1" aria-hidden="true"');
+const kick=s=>`<span class="k" style="--h:${HUE[s.c]}">${CATS[s.c]}</span>${s.term&&s.h<=4?'<span class="new">NEW</span>':''}`;
+const meta=s=>s.term?(s.has?`${esc(s.s)} · <b>${fmt(s.v)} searches</b> for “${hi(s.term)}”`:`<b>${fmt(s.v)} searches</b> · trending ${s.h}h · headlines coming`):esc(s.s);
+const match=s=>!q||[s.t,s.s,s.term||'',...s.rel.map(n=>n[0])].join(' ').toLowerCase().includes(q.toLowerCase());
+const title=s=>s.has===false?`<span style="text-transform:capitalize">${hi(s.t)}</span>`:hi(s.t);
+const dedupe=l=>{const seen=new Set();return l.filter(s=>!seen.has(s.u)&&seen.add(s.u))};
+const inCat=k=>dedupe([...trends.filter(s=>s.c===k),...heads.filter(s=>s.c===k)]);
+
+function card(s){return `<article class="card">${picLink(s)}<div>${kick(s)}<h3>${A(s.u,'',title(s))}</h3><div class="meta">${meta(s)}</div>${s.rel.length?`<ul>${s.rel.map(n=>`<li>${A(n[2],'',hi(n[0]))} <span class="meta">${esc(n[1])}</span></li>`).join('')}</ul>`:''}${s.term?`<a class="go" href="${gnews(s.term)}" target="_blank" rel="noopener">More on “${esc(s.term)}” →</a>`:''}</div></article>`}
+const spons=`<div class="spons"><h3>Your brand's headline sits here, among the stories India is searching for</h3><p>Sponsored · sample native ad slot</p></div>`;
+function slides(list){const n=list.length;return `<div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Top stories slideshow"><div class="car-track" id="ctrack">${list.map((s,i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${n}">${picLink(s)}<div class="cap">${kick(s)}<h2>${A(s.u,'',title(s))}</h2><div class="meta">${meta(s)}</div></div></div>`).join('')}</div>${n>1?`<button class="car-btn prev" id="prev" aria-label="Previous story">‹</button><button class="car-btn next" id="next" aria-label="Next story">›</button><div class="car-ctl">${list.map((s,i)=>`<button class="dot" data-i="${i}" aria-label="Show story ${i+1}"></button>`).join('')}<button class="pause" id="pause" aria-label="Pause slideshow">Pause</button></div>`:''}</div>`}
+function topsBox(list,k){
+ if(!list.length&&k==='all')return '';
+ if(list.length)return `<div class="tops"><h3>${k==='all'?'Top stories':'More top stories'}</h3>${list.map(s=>`<div class="mini">${picLink(s)}<div>${kick(s)}<h4>${A(s.u,'',title(s))}</h4></div></div>`).join('')}</div>`;
+ return `<div class="tops"><h3>${CATS[k]}</h3><p class="intro">${INTRO[k]}</p><p class="intro">${trends.some(s=>s.c===k)?trends.filter(s=>s.c===k).length+' of India\'s top 25 searches today.':'Not in India\'s top 25 searches today, so this section runs on publisher headlines.'}</p><p><a class="go" style="color:var(--acc);font-weight:800" href="${gnews(CATS[k]+' India')}" target="_blank" rel="noopener">Latest on Google News →</a></p></div>`;
+}
+function home(){
+ const top=[...trends.filter(s=>s.has),...trends.filter(s=>!s.has)];
+ const sl=top.slice(0,5),tp=top.slice(5,9),rest=top.slice(9),lim=showAll?rest.length:8;
+ let html=`<div class="sec"><h2>What India is searching</h2><span>${trends.length} trends</span></div>`;
+ rest.slice(0,lim).forEach((s,i)=>{html+=card(s);if(i===2)html+=spons});
+ if(rest.length>lim)html+=`<button class="more-btn" id="more">Show all ${rest.length} more searches</button>`;
+ const blocks=Object.keys(HUE).map(k=>{const l=dedupe([...heads.filter(s=>s.c===k),...trends.filter(s=>s.c===k)]);if(!l.length)return '';const L=l[0],tn=trends.filter(s=>s.c===k).length;
+  return `<div class="blk" style="--h:${HUE[k]}"><h3><a href="#${k}">${CATS[k]}</a><small>${tn?tn+' in top searches':''}</small></h3>${A(L.u,'lead-a',pic(L)+`<strong>${title(L)}</strong><span class="meta">${esc(L.s)}</span>`)}<ul>${l.slice(1,4).map(s=>`<li>${A(s.u,'',title(s))}</li>`).join('')}</ul><a class="more" href="#${k}">More ${CATS[k].toLowerCase()} →</a></div>`}).join('');
+ html+=`<div class="sec"><h2>News by category</h2><span>9 sections</span></div><div class="blocks">${blocks}</div>`;
+ return [slides(sl)+topsBox(tp,'all'),html];
+}
+function section(k){
+ const l=inCat(k),n=l.length,big=n>=8,ns=big?5:Math.min(3,n),sl=l.slice(0,ns),tp=big?l.slice(ns,ns+4):[],rest=l.slice(ns+tp.length);
+ let html=`<div class="sec"><h2>More in ${CATS[k]}</h2><span>${n} stories</span></div>`;
+ html+=rest.length?rest.map((s,i)=>card(s)+(i===2?spons:'')).join(''):`<p class="intro">That's everything in ${CATS[k].toLowerCase()} right now. The live site adds new headlines every 15 minutes.</p>`;
+ return [n?slides(sl)+topsBox(tp,k):topsBox([],k),html];
+}
+function results(){
+ const l=dedupe([...trends,...heads]).filter(match);
+ return `<div class="sec"><h2>Results for “${esc(q)}”</h2><span>${l.length}</span></div>`+(l.length?l.map(card).join(''):'<p class="empty">Nothing matches that search yet.</p>');
+}
+// slideshow
+let idx=0,timer=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hold=false;
+function show(i){const s=$$('.slide');if(!s.length)return;idx=(i+s.length)%s.length;$('#ctrack').style.transform=`translateX(-${idx*100}%)`;s.forEach((el,j)=>{if(j===idx){el.removeAttribute('inert');el.removeAttribute('aria-hidden')}else{el.setAttribute('inert','');el.setAttribute('aria-hidden','true')}});$$('.dot').forEach((d,j)=>d.setAttribute('aria-current',j===idx))}
+function tick(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&!hold&&!document.hidden)show(idx+1)},6000)}
+function setPause(p){paused=p;const b=$('#pause');if(b){b.textContent=p?'Play':'Pause';b.setAttribute('aria-label',p?'Play slideshow':'Pause slideshow')}}
+function initCar(){const c=$('#car');idx=0;show(0);if(!c||$$('.slide').length<2){clearInterval(timer);return}
+ $('#prev').onclick=()=>{show(idx-1);tick()};$('#next').onclick=()=>{show(idx+1);tick()};
+ $$('.dot').forEach(d=>d.onclick=()=>{show(+d.dataset.i);tick()});$('#pause').onclick=()=>setPause(!paused);setPause(paused);
+ c.addEventListener('mouseenter',()=>hold=true);c.addEventListener('mouseleave',()=>hold=false);
+ c.addEventListener('focusin',()=>hold=true);c.addEventListener('focusout',()=>hold=false);
+ c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+ let x0=null;c.addEventListener('pointerdown',e=>x0=e.clientX);c.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40){show(idx+(e.clientX<x0?1:-1));tick()}x0=null});
+ tick()}
+function render(){
+ $('#nav').innerHTML=Object.keys(CATS).map(k=>`<a href="#${k}"${k===cat&&!q?' aria-current="page"':''}>${CATS[k]}</a>`).join('');
+ const [h,f]=q?['',results()]:cat==='all'?home():section(cat);
+ $('#hero').innerHTML=h;$('#hero').style.display=h?'':'none';$('#feed').innerHTML=f;
+ const m=$('#more');if(m)m.onclick=()=>{showAll=true;render()};
+ initCar();
+}
+$('#today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'});
+$('#snap').textContent=`From Google Trends India, past 24 hours, as of ${SNAP}.`;
+$('#tick').innerHTML=(s=>s+s)(trends.slice(0,10).map(s=>`<a href="#${s.c}">${esc(s.term)}<em>${fmt(s.v)}</em></a>`).join(''));
+$('#most').innerHTML=trends.slice(0,10).map(s=>`<li><div>${A(s.u,'',esc(s.term))}<span>${fmt(s.v)} searches · ${CATS[s.c]}</span></div></li>`).join('');
+$('#flinks').innerHTML=Object.keys(HUE).map(k=>`<a href="#${k}">${CATS[k]}</a>`).join('');
+const go=k=>{cat=k;showAll=false;if(q){q='';$('#q').value=''}render();window.scrollTo({top:0})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-u]');if(a){const u=a.dataset.u;read.add(u);put('mynewz-read',[...read]);setTimeout(()=>$$('a[data-u]').forEach(x=>{if(x.dataset.u===u)x.classList.add('read')}),300)}});
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){const c=e.target.nextElementSibling;if(c&&c.classList.contains('cr'))c.remove();e.target.remove()}},true);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h in CATS)go(h)});
+let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{q=e.target.value.trim();render()},150)});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}if(e.key==='Escape'&&document.activeElement.id==='q'){$('#q').value='';q='';render();$('#q').blur()}});
+const up=$('#up');addEventListener('scroll',()=>up.classList.toggle('on',scrollY>700),{passive:true});up.addEventListener('click',()=>window.scrollTo({top:0}));
+render();
+}
+</script>
+<!-- 1x1 Google Publisher Tag that Ad Manager asks for before it reviews the site -->
+<div class="ad-box ad-px" id="ad-1x1" aria-hidden="true"></div>
+<!--ADS-BODY-->
+</body>
+</html>
