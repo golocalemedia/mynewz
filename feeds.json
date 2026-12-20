@@ -308,7 +308,7 @@
     "general": []
   },
   "adsTxt": [
-    "# Paste the google.com line from Ad Manager (Admin > Ads.txt management > Web ads.txt), e.g. google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0"
+    "google.com, pub-7922397649195717, DIRECT, f08c47fec0942fa0"
   ],
   "ads": {
     "network": "1063105",
