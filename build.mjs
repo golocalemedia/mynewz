@@ -115,7 +115,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 const noscript = '<noscript><h2>Trending in India</h2><ul>' + trends.map(t => `<li>${esc(t[0])}${t[4].length ? ': ' + t[4].map(n => `<a href="${esc(n[2])}">${esc(n[0])}</a>`).join('; ') : ''}</li>`).join('') +
   '</ul><h2>Headlines</h2><ul>' + kept.map(x => `<li><a href="${esc(x.u)}">${esc(x.t)}</a> (${esc(x.s)})</li>`).join('') + '</ul></noscript>';
 const html = fs.readFileSync(new URL('./template.html', import.meta.url), 'utf8')
-  .replace('/*DATA*/', data).replace('<div id="feed" aria-live="polite"></div>', '<div id="feed" aria-live="polite">' + noscript + '</div>');
+  .replace('/*DATA*/', data).replace('/*FEST*/[]', js(cfg.festivals || [])).replace('<div id="feed" aria-live="polite"></div>', '<div id="feed" aria-live="polite">' + noscript + '</div>');
 const S = cfg.site, base = S.url.replace(/\/$/, '');
 // canonical, Open Graph and RSS links for search engines and social shares
 const head = `<link rel="canonical" href="${base}/">
@@ -127,7 +127,12 @@ const head = `<link rel="canonical" href="${base}/">
 const ads = cfg.ads && /^\d+$/.test(cfg.ads.network || '') ? cfg.ads : null;
 const adHead = ads ? `<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
 <script>window.googletag=window.googletag||{cmd:[]};googletag.cmd.push(function(){var lb=googletag.sizeMapping().addSize([761,0],[[728,90]]).addSize([0,0],[[320,50]]).build();
-${Object.entries(ads.units).map(([id, u]) => `var s_${id.replace(/\W/g, '_')}=googletag.defineSlot(${JSON.stringify('/' + ads.network + '/' + u.unit)},${JSON.stringify(u.sizes)},${JSON.stringify(id)});if(s_${id.replace(/\W/g, '_')}){${id === 'ad-leaderboard' ? `s_${id.replace(/\W/g, '_')}.defineSizeMapping(lb);` : ''}s_${id.replace(/\W/g, '_')}.addService(googletag.pubads());}`).join('\n')}
+${Object.entries(ads.units).map(([id, u]) => { const v = 's_' + id.replace(/\W/g, '_');
+  // a unit with "map" only asks for an ad at the screen sizes it lists (gutters: wide desktops only, nothing on phones)
+  const sm = u.map ? `googletag.sizeMapping()${u.map.map(([vp, sz]) => `.addSize(${JSON.stringify(vp)},${JSON.stringify(sz)})`).join('')}.build()` : (id === 'ad-leaderboard' ? 'lb' : '');
+  return `var ${v}=googletag.defineSlot(${JSON.stringify('/' + ads.network + '/' + u.unit)},${JSON.stringify(u.sizes)},${JSON.stringify(id)});if(${v}){${sm ? `${v}.defineSizeMapping(${sm});` : ''}${v}.addService(googletag.pubads());}`; }).join('\n')}
+// an empty gutter hides its 'Advertisement' label instead of leaving a blank column
+googletag.pubads().addEventListener('slotRenderEnded',function(e){var el=document.getElementById(e.slot.getSlotElementId()),g=el&&el.closest('.gut');if(g)g.style.visibility=e.isEmpty?'hidden':'visible'});
 googletag.pubads().enableSingleRequest();googletag.enableServices();});</script>` : '';
 const adBody = ads ? `<script>googletag.cmd.push(function(){${Object.keys(ads.units).map(id => `googletag.display(${JSON.stringify(id)});`).join('')}});addEventListener('hashchange',function(){googletag.cmd.push(function(){googletag.pubads().refresh()})});</script>` : '';
 let withAds = html.replace('<!--ADS-HEAD-->', adHead).replace('<!--ADS-BODY-->', adBody);
